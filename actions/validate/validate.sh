@@ -312,7 +312,9 @@ resolve_envsubst() {
   envsubst_flags=("--envsubst-file=$envsubst_file")
 }
 
-# Normalize a path by stripping leading "./" for consistent comparisons
+# Normalize a path by stripping leading "./" for consistent comparisons.
+# The result is returned in REPLY rather than printed, so callers avoid a
+# subshell per call in the per-file exclusion loops.
 normalize_path() {
   local p="$1"
   while [[ "$p" == ./* ]]; do
@@ -322,7 +324,7 @@ normalize_path() {
   if [[ "$p" == "" ]]; then
     p="."
   fi
-  echo "$p"
+  REPLY="$p"
 }
 
 # Create the parent directory and truncate the bundle file when
@@ -342,8 +344,8 @@ init_bundle() {
 # the root-relative paths emitted by 'flux-schema discover'
 rel_path() {
   local p r
-  p="$(normalize_path "$1")"
-  r="$(normalize_path "$root_dir")"
+  normalize_path "$1"; p="$REPLY"
+  normalize_path "$root_dir"; r="$REPLY"
   if [[ "$p" == "$r" ]]; then
     p="."
   elif [[ "$r" != "." && "$p" == "$r"/* ]]; then
@@ -370,21 +372,21 @@ bundle_append() {
 # Check if a path is under a user-excluded, auto-skipped, or kustomize directory
 is_excluded_dir() {
   local path dir d
-  path="$(normalize_path "$1")"
+  normalize_path "$1"; path="$REPLY"
   for dir in "${exclude_dirs[@]}"; do
-    d="$(normalize_path "$dir")"
+    normalize_path "$dir"; d="$REPLY"
     if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
       return 0
     fi
   done
   for dir in "${auto_skip_dirs[@]}"; do
-    d="$(normalize_path "$dir")"
+    normalize_path "$dir"; d="$REPLY"
     if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
       return 0
     fi
   done
   for dir in "${kustomize_dirs[@]}"; do
-    d="$(normalize_path "$dir")"
+    normalize_path "$dir"; d="$REPLY"
     if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
       return 0
     fi
@@ -395,9 +397,9 @@ is_excluded_dir() {
 # Check if a path is under a user-excluded directory only
 is_user_excluded_dir() {
   local path dir d
-  path="$(normalize_path "$1")"
+  normalize_path "$1"; path="$REPLY"
   for dir in "${exclude_dirs[@]}"; do
-    d="$(normalize_path "$dir")"
+    normalize_path "$dir"; d="$REPLY"
     if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
       return 0
     fi
@@ -410,9 +412,9 @@ is_user_excluded_dir() {
 # are rendered as part of their parent and must not be templated standalone
 is_nested_chart_dir() {
   local path dir d
-  path="$(normalize_path "$1")"
+  normalize_path "$1"; path="$REPLY"
   for dir in "${helm_chart_dirs[@]}"; do
-    d="$(normalize_path "$dir")"
+    normalize_path "$dir"; d="$REPLY"
     if [[ "$path" != "$d" && "$path" == "$d"/* ]]; then
       return 0
     fi
@@ -423,9 +425,9 @@ is_nested_chart_dir() {
 # Check if a path is under a user-excluded or auto-skipped directory (but not kustomize dirs)
 is_non_kustomize_excluded_dir() {
   local path dir d
-  path="$(normalize_path "$1")"
+  normalize_path "$1"; path="$REPLY"
   for dir in "${exclude_dirs[@]}" "${auto_skip_dirs[@]}"; do
-    d="$(normalize_path "$dir")"
+    normalize_path "$dir"; d="$REPLY"
     if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
       return 0
     fi
