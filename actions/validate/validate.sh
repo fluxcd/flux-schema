@@ -532,7 +532,7 @@ validate_kubernetes_manifests() {
             continue
           fi
           # drop the leading document separator, bundle_append writes its own
-          sed '1d' <<< "$build_output" | bundle_append "file: $rel"
+          { IFS= read -r _; bundle_append "file: $rel"; } <<< "$build_output"
         else
           # SC2094: $file is never the bundle file (filtered above via -ef)
           # shellcheck disable=SC2094
@@ -575,7 +575,7 @@ validate_kustomize_overlays() {
         bundle_append "kustomize-overlay: $rel (build failed)" < /dev/null
       else
         # drop the leading document separator, bundle_append writes its own
-        sed '1d' <<< "$build_output" | bundle_append "kustomize-overlay: $rel"
+        { IFS= read -r _; bundle_append "kustomize-overlay: $rel"; } <<< "$build_output"
       fi
     fi
   done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
