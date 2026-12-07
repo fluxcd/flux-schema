@@ -341,7 +341,7 @@ init_bundle() {
 }
 
 # Path relative to root_dir, used in bundle provenance comments to match
-# the root-relative paths emitted by 'flux-schema discover'
+# the root-relative paths emitted by 'flux-schema discover'. Sets REPLY.
 rel_path() {
   local p r
   normalize_path "$1"; p="$REPLY"
@@ -351,7 +351,7 @@ rel_path() {
   elif [[ "$r" != "." && "$p" == "$r"/* ]]; then
     p="${p#"$r"/}"
   fi
-  echo "$p"
+  REPLY="$p"
 }
 
 # Append a unit to the bundle file: a document separator, a provenance
@@ -478,7 +478,7 @@ detect_kustomize_refs() {
 # another kustomization; sets kustomize_ref_type on a match
 is_kustomize_ref_dir() {
   local path i
-  path="$(rel_path "$1")"
+  rel_path "$1"; path="$REPLY"
   for i in "${!kustomize_ref_dirs[@]}"; do
     if [[ "$path" == "${kustomize_ref_dirs[$i]}" ]]; then
       kustomize_ref_type="${kustomize_ref_types[$i]}"
@@ -500,7 +500,7 @@ accumulate_summary() {
 
 validate_kubernetes_manifests() {
   echo "INFO - Validating Kubernetes manifests"
-  local files=() output dir build_output file
+  local files=() output dir build_output file rel
   while IFS= read -r -d $'\0' file; do
     dir="$(dirname "$file")"
     if is_excluded_dir "$dir"; then
@@ -514,18 +514,19 @@ validate_kubernetes_manifests() {
   if [[ ${#files[@]} -gt 0 ]]; then
     if [[ -n "$bundle_file" ]]; then
       for file in "${files[@]}"; do
+        rel_path "$file"; rel="$REPLY"
         if [[ -n "$envsubst_file" ]]; then
           # substitution errors are reported by validate below
           if ! build_output="$("${flux_schema_cmd[@]}" build "${envsubst_flags[@]}" "$file" 2>/dev/null)"; then
-            bundle_append "file: $(rel_path "$file") (envsubst failed)" < /dev/null
+            bundle_append "file: $rel (envsubst failed)" < /dev/null
             continue
           fi
           # drop the leading document separator, bundle_append writes its own
-          sed '1d' <<< "$build_output" | bundle_append "file: $(rel_path "$file")"
+          sed '1d' <<< "$build_output" | bundle_append "file: $rel"
         else
           # SC2094: $file is never the bundle file (filtered above via -ef)
           # shellcheck disable=SC2094
-          bundle_append "file: $(rel_path "$file")" < "$file"
+          bundle_append "file: $rel" < "$file"
         fi
       done
     fi
@@ -540,7 +541,7 @@ validate_kubernetes_manifests() {
 }
 
 validate_kustomize_overlays() {
-  local overlay build_output output dir file
+  local overlay build_output output dir file rel
   while IFS= read -r -d $'\0' file; do
     dir="$(dirname "$file")"
     if is_non_kustomize_excluded_dir "$dir"; then
@@ -559,11 +560,12 @@ validate_kustomize_overlays() {
     accumulate_summary "$output"
     # build errors are reported by validate above
     if [[ -n "$bundle_file" ]]; then
+      rel_path "$overlay"; rel="$REPLY"
       if ! build_output="$("${flux_schema_cmd[@]}" build "${envsubst_flags[@]}" "$overlay" 2>/dev/null)"; then
-        bundle_append "kustomize-overlay: $(rel_path "$overlay") (build failed)" < /dev/null
+        bundle_append "kustomize-overlay: $rel (build failed)" < /dev/null
       else
         # drop the leading document separator, bundle_append writes its own
-        sed '1d' <<< "$build_output" | bundle_append "kustomize-overlay: $(rel_path "$overlay")"
+        sed '1d' <<< "$build_output" | bundle_append "kustomize-overlay: $rel"
       fi
     fi
   done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
@@ -573,19 +575,20 @@ validate_helm_charts() {
   if [[ "$build_helm_charts" != true ]]; then
     return 0
   fi
-  local chart build_output output
+  local chart build_output output rel
   for chart in "${helm_chart_dirs[@]}"; do
     if is_user_excluded_dir "$chart" || is_nested_chart_dir "$chart"; then
       continue
     fi
     echo "INFO - Validating helm chart $chart"
+    rel_path "$chart"; rel="$REPLY"
     if ! build_output=$(helm template "$chart" "${helm_flags[@]}"); then
       echo "ERROR - helm template failed for $chart" >&2
-      bundle_append "helm-chart: $(rel_path "$chart") (build failed)" < /dev/null
+      bundle_append "helm-chart: $rel (build failed)" < /dev/null
       errors=$((errors + 1))
       continue
     fi
-    [[ -n "$bundle_file" ]] && bundle_append "helm-chart: $(rel_path "$chart")" <<< "$build_output"
+    [[ -n "$bundle_file" ]] && bundle_append "helm-chart: $rel" <<< "$build_output"
     if ! output="$(printf '%s\n' "$build_output" | \
       "${flux_schema_cmd[@]}" validate "${flux_schema_flags[@]}" 2>&1)"; then
       errors=$((errors + 1))
