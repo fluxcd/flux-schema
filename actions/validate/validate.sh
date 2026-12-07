@@ -373,7 +373,7 @@ bundle_append() {
   {
     echo "---"
     echo "# === $1 ==="
-    cat
+    awk 1
   } >> "$bundle_file"
 }
 

@@ -173,6 +173,21 @@ jobs:
             --schema-location ./catalog/latest | tee "${RUNNER_TEMP}/library-test.log"
           grep -Fqx "INFO - Skipping helm library chart ${RUNNER_TEMP}/library-test/lib" "${RUNNER_TEMP}/library-test.log"
           grep -Fqx "INFO - Validating helm chart ${RUNNER_TEMP}/library-test/app" "${RUNNER_TEMP}/library-test.log"
+      - name: Test validate action bundle newline
+        run: |
+          set -o pipefail
+          root="${RUNNER_TEMP}/newline-test"
+          bundle="${RUNNER_TEMP}/newline-bundle.yaml"
+          mkdir -p "$root"
+          printf 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: nonl' > "$root/a.yaml"
+          printf 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: second\n' > "$root/b.yaml"
+          ./actions/validate/validate.sh -d "$root" -b "$bundle" -- \
+            --schema-location ./catalog/latest | tee "${RUNNER_TEMP}/newline-test.log"
+          grep -Fqx '  name: nonl' "$bundle"
+          if grep -Fq 'nonl---' "$bundle"; then
+            echo "unexpected separator on the name line"
+            exit 1
+          fi
       - name: Build Docker image
         run: make docker-build
       - name: Run Docker smoke test
