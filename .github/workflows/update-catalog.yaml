@@ -22,7 +22,7 @@ jobs:
       - name: Setup flux-schema
         uses: ./actions/setup
       - name: Setup flux-operator
-        uses: controlplaneio-fluxcd/flux-operator/actions/setup@48e2cd76c475be87a1c9a8bd83fe07e064abd725 # v0.62.1
+        uses: controlplaneio-fluxcd/flux-operator/actions/setup@f0962426db6f74f1a1e39432957136bb1d5ff537 # v0.64.0
       - name: Reset catalog directory
         run: find ./catalog/latest -mindepth 1 -maxdepth 1 ! -name 'schema.plugin.fluxcd.io' -exec rm -rf {} +
       - name: Update Kubernetes schemas
@@ -40,7 +40,7 @@ jobs:
       - name: Update README versions
         run: ./scripts/update-catalog-readme.sh -f ./catalog/README.md
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ secrets.BOT_GITHUB_TOKEN }}
           branch: update-catalog-latest
