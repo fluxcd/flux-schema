@@ -58,6 +58,7 @@ set -o pipefail
 
 # track validation and build failures
 errors=0
+validated_units=0
 
 # running tally of resources across every flux-schema invocation, parsed
 # in-memory from each run's "Summary:" line.
@@ -540,6 +541,7 @@ validate_kubernetes_manifests() {
     files+=("$file")
   done < <(find -H "$root_dir" -mindepth 1 -name '.*' -prune -o -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 | LC_ALL=C sort -z)
   if [[ ${#files[@]} -gt 0 ]]; then
+    validated_units=$((validated_units + 1))
     if [[ -n "$bundle_file" ]]; then
       for file in "${files[@]}"; do
         rel_path "$file"; rel="$REPLY"
@@ -581,6 +583,7 @@ validate_kustomize_overlays() {
       continue
     fi
     echo "INFO - Validating kustomize overlay $overlay"
+    validated_units=$((validated_units + 1))
     if ! output="$("${flux_schema_cmd[@]}" validate "${flux_schema_flags[@]}" "${envsubst_flags[@]}" "$overlay" 2>&1)"; then
       errors=$((errors + 1))
     fi
@@ -621,6 +624,7 @@ validate_helm_charts() {
       continue
     fi
     [[ -n "$bundle_file" ]] && bundle_append "helm-chart: $rel" <<< "$build_output"
+    validated_units=$((validated_units + 1))
     if ! output="$(printf '%s\n' "$build_output" | \
       "${flux_schema_cmd[@]}" validate "${flux_schema_flags[@]}" 2>&1)"; then
       errors=$((errors + 1))
@@ -652,7 +656,14 @@ report_results() {
     fi
     exit 1
   fi
-  echo "INFO - All validations passed${tally}"
+  # Text summaries tell whether any resource was found; with another
+  # output format only the number of validated units is known.
+  if [[ $validated_units -eq 0 ]] ||
+    [[ $summaries_parsed -gt 0 && $((valid_count + invalid_count + skipped_count)) -eq 0 ]]; then
+    echo "WARNING - Nothing to validate under $root_dir" >&2
+  else
+    echo "INFO - All validations passed${tally}"
+  fi
 }
 
 # Main

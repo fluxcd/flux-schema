@@ -234,6 +234,24 @@ jobs:
             echo "unexpected standalone validation of a vendored chart"
             exit 1
           fi
+      - name: Test validate action warns when nothing is validated
+        run: |
+          set -o pipefail
+          root="${RUNNER_TEMP}/nothing-test"
+          log="${RUNNER_TEMP}/nothing-test.log"
+          mkdir -p "$root/sub"
+          touch "$root/main.tf"
+          printf 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app\n' > "$root/sub/app.yaml"
+          mkdir -p "${root}-empty/overlay"
+          printf 'resources: []\n' > "${root}-empty/overlay/kustomization.yaml"
+          for dir in "$root" "${root}-empty"; do
+            ./actions/validate/validate.sh -d "$dir" -- --schema-location ./catalog/latest 2>&1 | tee "$log"
+            grep -Fqx "WARNING - Nothing to validate under $dir" "$log"
+            if grep -Fq 'INFO - All validations passed' "$log"; then
+              echo "unexpected success message for an empty run"
+              exit 1
+            fi
+          done
       - name: Build Docker image
         run: make docker-build
       - name: Run Docker smoke test
