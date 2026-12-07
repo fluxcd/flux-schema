@@ -6,10 +6,12 @@ to run in CI before changes are merged to a branch synced by Flux.
 
 The action wraps [`validate.sh`](validate.sh), which auto-detects kustomize
 overlays and skips YAML files included in Helm chart and Terraform modules.
+A `.tf` file at the validation root skips the whole tree.
 Kustomize bases and components are validated through the overlays that
 reference them, not on their own.
 Helm charts can be opted into validation with the `helm-charts` input, which
 renders them with `helm template` using their default values.
+If nothing is validated, the action warns and exits successfully.
 
 ## Prerequisites
 
