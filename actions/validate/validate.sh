@@ -340,6 +340,13 @@ init_bundle() {
   fi
 }
 
+# Parent directory of a path found under root_dir. Sets REPLY.
+parent_dir() {
+  REPLY="${1%/*}"
+  while [[ "$REPLY" == ?*/ ]]; do REPLY="${REPLY%/}"; done
+  REPLY="${REPLY:-/}"
+}
+
 # Path relative to root_dir, used in bundle provenance comments to match
 # the root-relative paths emitted by 'flux-schema discover'. Sets REPLY.
 rel_path() {
@@ -439,16 +446,19 @@ is_non_kustomize_excluded_dir() {
 detect_excluded_dirs() {
   local file
   while IFS= read -r -d $'\0' file; do
-    auto_skip_dirs+=("$(dirname "$file")")
+    parent_dir "$file"
+    auto_skip_dirs+=("$REPLY")
   done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f -name '*.tf' -print0 | LC_ALL=C sort -z)
 
   while IFS= read -r -d $'\0' file; do
-    auto_skip_dirs+=("$(dirname "$file")")
-    helm_chart_dirs+=("$(dirname "$file")")
+    parent_dir "$file"
+    auto_skip_dirs+=("$REPLY")
+    helm_chart_dirs+=("$REPLY")
   done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f -name "$helm_config" -print0 | LC_ALL=C sort -z)
 
   while IFS= read -r -d $'\0' file; do
-    kustomize_dirs+=("$(dirname "$file")")
+    parent_dir "$file"
+    kustomize_dirs+=("$REPLY")
   done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
 }
 
@@ -502,7 +512,7 @@ validate_kubernetes_manifests() {
   echo "INFO - Validating Kubernetes manifests"
   local files=() output dir build_output file rel
   while IFS= read -r -d $'\0' file; do
-    dir="$(dirname "$file")"
+    parent_dir "$file"; dir="$REPLY"
     if is_excluded_dir "$dir"; then
       continue
     fi
@@ -543,7 +553,7 @@ validate_kubernetes_manifests() {
 validate_kustomize_overlays() {
   local overlay build_output output dir file rel
   while IFS= read -r -d $'\0' file; do
-    dir="$(dirname "$file")"
+    parent_dir "$file"; dir="$REPLY"
     if is_non_kustomize_excluded_dir "$dir"; then
       continue
     fi
