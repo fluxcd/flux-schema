@@ -158,6 +158,21 @@ jobs:
             echo "expected the excluded overlay to be skipped"
             exit 1
           fi
+      - name: Test validate action skips helm library charts
+        run: |
+          set -o pipefail
+          mkdir -p "${RUNNER_TEMP}/library-test/lib/templates" "${RUNNER_TEMP}/library-test/app/templates"
+          printf 'apiVersion: v2\nname: lib\nversion: 0.1.0\ntype: "library" # shared helpers\n' \
+            > "${RUNNER_TEMP}/library-test/lib/Chart.yaml"
+          printf '{{- define "lib.name" -}}lib{{- end -}}\n' > "${RUNNER_TEMP}/library-test/lib/templates/_helpers.tpl"
+          printf 'apiVersion: v2\nname: app\nversion: 0.1.0\ntype: application\n' \
+            > "${RUNNER_TEMP}/library-test/app/Chart.yaml"
+          printf 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app\n' \
+            > "${RUNNER_TEMP}/library-test/app/templates/configmap.yaml"
+          ./actions/validate/validate.sh -H -d "${RUNNER_TEMP}/library-test" -- \
+            --schema-location ./catalog/latest | tee "${RUNNER_TEMP}/library-test.log"
+          grep -Fqx "INFO - Skipping helm library chart ${RUNNER_TEMP}/library-test/lib" "${RUNNER_TEMP}/library-test.log"
+          grep -Fqx "INFO - Validating helm chart ${RUNNER_TEMP}/library-test/app" "${RUNNER_TEMP}/library-test.log"
       - name: Build Docker image
         run: make docker-build
       - name: Run Docker smoke test

@@ -16,7 +16,8 @@
 # reference them, not on their own. A base referenced only by excluded
 # overlays is skipped.
 # With --helm-charts, Helm charts are rendered with 'helm template' using
-# their default values and the output is validated as well.
+# their default values and the output is validated as well. Library charts
+# are skipped.
 # With --envsubst, flux-schema substitutes variables in standalone manifests
 # and rendered kustomize overlays before validation. The dotenv file is read
 # literally (no quote stripping, no $ expansion, no process environment),
@@ -422,6 +423,19 @@ is_nested_chart_dir() {
   return 1
 }
 
+# Check if a chart directory's Chart.yaml declares 'type: library'
+is_library_chart() {
+  local line re="^type:[[:space:]]*[\"']?library[\"']?[[:space:]]*$"
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%%#*}"
+    line="${line%$'\r'}"
+    if [[ "$line" =~ $re ]]; then
+      return 0
+    fi
+  done < "$1/$helm_config"
+  return 1
+}
+
 # Check if a path is under a user-excluded or auto-skipped directory (but not kustomize dirs)
 is_non_kustomize_excluded_dir() {
   local path dir d
@@ -576,6 +590,10 @@ validate_helm_charts() {
   local chart build_output output
   for chart in "${helm_chart_dirs[@]}"; do
     if is_user_excluded_dir "$chart" || is_nested_chart_dir "$chart"; then
+      continue
+    fi
+    if is_library_chart "$chart"; then
+      echo "INFO - Skipping helm library chart $chart"
       continue
     fi
     echo "INFO - Validating helm chart $chart"
