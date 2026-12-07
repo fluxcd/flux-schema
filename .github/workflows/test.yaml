@@ -188,6 +188,20 @@ jobs:
             echo "unexpected separator on the name line"
             exit 1
           fi
+      - name: Test validate action follows symlinked root
+        run: |
+          set -o pipefail
+          root="${RUNNER_TEMP}/symlink-test"
+          log="${RUNNER_TEMP}/symlink-test.log"
+          mkdir -p "$root/dir"
+          printf 'apiVersion: v1\nkind: Unknown\n' > "$root/dir/bad.yaml"
+          ln -s dir "$root/link"
+          if ./actions/validate/validate.sh -d "$root/link" -- \
+            --schema-location ./catalog/latest 2>&1 | tee "$log"; then
+            echo "expected validation through the symlink to fail"
+            exit 1
+          fi
+          grep -Fqx 'ERROR - Validation failed: 1 error(s); 1 invalid resource(s) (0 valid, 0 skipped)' "$log"
       - name: Build Docker image
         run: make docker-build
       - name: Run Docker smoke test

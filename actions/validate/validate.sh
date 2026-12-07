@@ -462,18 +462,18 @@ detect_excluded_dirs() {
   while IFS= read -r -d $'\0' file; do
     parent_dir "$file"
     auto_skip_dirs+=("$REPLY")
-  done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f -name '*.tf' -print0 | LC_ALL=C sort -z)
+  done < <(find -H "$root_dir" -mindepth 1 -name '.*' -prune -o -type f -name '*.tf' -print0 | LC_ALL=C sort -z)
 
   while IFS= read -r -d $'\0' file; do
     parent_dir "$file"
     auto_skip_dirs+=("$REPLY")
     helm_chart_dirs+=("$REPLY")
-  done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f -name "$helm_config" -print0 | LC_ALL=C sort -z)
+  done < <(find -H "$root_dir" -mindepth 1 -name '.*' -prune -o -type f -name "$helm_config" -print0 | LC_ALL=C sort -z)
 
   while IFS= read -r -d $'\0' file; do
     parent_dir "$file"
     kustomize_dirs+=("$REPLY")
-  done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
+  done < <(find -H "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
 }
 
 # Collect the kustomize bases and components found by 'flux-schema discover'
@@ -534,7 +534,7 @@ validate_kubernetes_manifests() {
       continue
     fi
     files+=("$file")
-  done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 | LC_ALL=C sort -z)
+  done < <(find -H "$root_dir" -mindepth 1 -name '.*' -prune -o -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 | LC_ALL=C sort -z)
   if [[ ${#files[@]} -gt 0 ]]; then
     if [[ -n "$bundle_file" ]]; then
       for file in "${files[@]}"; do
@@ -592,7 +592,7 @@ validate_kustomize_overlays() {
         { IFS= read -r _; bundle_append "kustomize-overlay: $rel"; } <<< "$build_output"
       fi
     fi
-  done < <(find "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
+  done < <(find -H "$root_dir" -mindepth 1 -name '.*' -prune -o -type f "${kustomize_config[@]}" -print0 | LC_ALL=C sort -z)
 }
 
 validate_helm_charts() {
