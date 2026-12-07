@@ -377,25 +377,32 @@ bundle_append() {
   } >> "$bundle_file"
 }
 
+# Normalize directory lists for comparisons, retaining the original paths for output.
+normalize_dirs() {
+  local dir
+  normalized_dirs=()
+  for dir in "$@"; do
+    normalize_path "$dir"
+    normalized_dirs+=("$REPLY")
+  done
+}
+
+# Both paths are normalized. "." contains every relative path that does
+# not leave the current directory.
+is_under() {
+  if [[ "$2" == "." ]]; then
+    [[ "$1" != /* && "$1" != ".." && "$1" != ../* ]]
+  else
+    [[ "$1" == "$2" || "$1" == "$2"/* ]]
+  fi
+}
+
 # Check if a path is under a user-excluded, auto-skipped, or kustomize directory
 is_excluded_dir() {
-  local path dir d
-  normalize_path "$1"; path="$REPLY"
-  for dir in "${exclude_dirs[@]}"; do
-    normalize_path "$dir"; d="$REPLY"
-    if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
-      return 0
-    fi
-  done
-  for dir in "${auto_skip_dirs[@]}"; do
-    normalize_path "$dir"; d="$REPLY"
-    if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
-      return 0
-    fi
-  done
-  for dir in "${kustomize_dirs[@]}"; do
-    normalize_path "$dir"; d="$REPLY"
-    if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
+  local dir
+  normalize_path "$1"
+  for dir in "${normalized_exclude_dirs[@]}" "${normalized_auto_skip_dirs[@]}" "${normalized_kustomize_dirs[@]}"; do
+    if is_under "$REPLY" "$dir"; then
       return 0
     fi
   done
@@ -404,11 +411,10 @@ is_excluded_dir() {
 
 # Check if a path is under a user-excluded directory only
 is_user_excluded_dir() {
-  local path dir d
-  normalize_path "$1"; path="$REPLY"
-  for dir in "${exclude_dirs[@]}"; do
-    normalize_path "$dir"; d="$REPLY"
-    if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
+  local dir
+  normalize_path "$1"
+  for dir in "${normalized_exclude_dirs[@]}"; do
+    if is_under "$REPLY" "$dir"; then
       return 0
     fi
   done
@@ -419,11 +425,10 @@ is_user_excluded_dir() {
 # (e.g. a dependency under the parent's charts/ directory); such charts
 # are rendered as part of their parent and must not be templated standalone
 is_nested_chart_dir() {
-  local path dir d
-  normalize_path "$1"; path="$REPLY"
-  for dir in "${helm_chart_dirs[@]}"; do
-    normalize_path "$dir"; d="$REPLY"
-    if [[ "$path" != "$d" && "$path" == "$d"/* ]]; then
+  local dir
+  normalize_path "$1"
+  for dir in "${normalized_helm_chart_dirs[@]}"; do
+    if [[ "$REPLY" != "$dir" ]] && is_under "$REPLY" "$dir"; then
       return 0
     fi
   done
@@ -445,11 +450,10 @@ is_library_chart() {
 
 # Check if a path is under a user-excluded or auto-skipped directory (but not kustomize dirs)
 is_non_kustomize_excluded_dir() {
-  local path dir d
-  normalize_path "$1"; path="$REPLY"
-  for dir in "${exclude_dirs[@]}" "${auto_skip_dirs[@]}"; do
-    normalize_path "$dir"; d="$REPLY"
-    if [[ "$path" == "$d"/* || "$path" == "$d" ]]; then
+  local dir
+  normalize_path "$1"
+  for dir in "${normalized_exclude_dirs[@]}" "${normalized_auto_skip_dirs[@]}"; do
+    if is_under "$REPLY" "$dir"; then
       return 0
     fi
   done
@@ -653,12 +657,16 @@ report_results() {
 
 # Main
 parse_args "$@"
+normalize_dirs "${exclude_dirs[@]}"; normalized_exclude_dirs=("${normalized_dirs[@]}")
 check_prerequisites
 resolve_flux_schema
 resolve_config
 resolve_envsubst
 init_bundle
 detect_excluded_dirs
+normalize_dirs "${auto_skip_dirs[@]}"; normalized_auto_skip_dirs=("${normalized_dirs[@]}")
+normalize_dirs "${kustomize_dirs[@]}"; normalized_kustomize_dirs=("${normalized_dirs[@]}")
+normalize_dirs "${helm_chart_dirs[@]}"; normalized_helm_chart_dirs=("${normalized_dirs[@]}")
 detect_kustomize_refs
 validate_kubernetes_manifests
 validate_kustomize_overlays
