@@ -96,9 +96,10 @@ until rendered. Set `helm-charts: "true"` to render each chart with
 ```
 
 Charts vendored inside another chart's `charts/` directory are rendered as
-part of their parent and are not templated standalone. Charts with remote
-dependencies must have them vendored (`helm dependency build`) before
-validation, otherwise the render fails and is reported as an error.
+part of their parent and are not templated standalone. Library charts
+(`type: library`) are skipped. Charts with remote dependencies must have
+them vendored (`helm dependency build`) before validation, otherwise the
+render fails and is reported as an error.
 
 ### Post-build variable substitution
 
