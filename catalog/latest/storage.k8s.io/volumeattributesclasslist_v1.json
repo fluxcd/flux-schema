@@ -231,14 +231,12 @@
             "additionalProperties": {
               "type": "string"
             },
-            "type": [
-              "object",
-              "null"
-            ]
+            "type": "object"
           }
         },
         "required": [
-          "driverName"
+          "driverName",
+          "parameters"
         ],
         "type": "object"
       },

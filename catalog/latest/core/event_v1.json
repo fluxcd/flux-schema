@@ -388,7 +388,8 @@
       "type": [
         "object",
         "null"
-      ]
+      ],
+      "x-kubernetes-map-type": "atomic"
     },
     "source": {
       "additionalProperties": false,

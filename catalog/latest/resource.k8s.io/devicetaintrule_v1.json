@@ -217,6 +217,12 @@
         "deviceSelector": {
           "additionalProperties": false,
           "properties": {
+            "all": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
             "device": {
               "type": [
                 "string",
@@ -288,7 +294,10 @@
                 "type": "string"
               },
               "message": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "observedGeneration": {
                 "format": "int64",
@@ -311,8 +320,7 @@
               "type",
               "status",
               "lastTransitionTime",
-              "reason",
-              "message"
+              "reason"
             ],
             "type": "object"
           },

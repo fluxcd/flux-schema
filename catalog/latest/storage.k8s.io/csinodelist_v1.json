@@ -227,6 +227,32 @@
           "spec": {
             "additionalProperties": false,
             "properties": {
+              "driverRegistrations": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "nodeID": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "nodeID"
+                  ],
+                  "type": "object"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "x-kubernetes-list-map-keys": [
+                  "name"
+                ],
+                "x-kubernetes-list-type": "map"
+              },
               "drivers": {
                 "items": {
                   "additionalProperties": false,
@@ -270,17 +296,20 @@
                   ],
                   "type": "object"
                 },
-                "type": "array",
+                "type": [
+                  "array",
+                  "null"
+                ],
                 "x-kubernetes-list-map-keys": [
                   "name"
                 ],
                 "x-kubernetes-list-type": "map"
               }
             },
-            "required": [
-              "drivers"
-            ],
-            "type": "object"
+            "type": [
+              "object",
+              "null"
+            ]
           },
           "status": {
             "additionalProperties": false,
@@ -362,9 +391,6 @@
             ]
           }
         },
-        "required": [
-          "spec"
-        ],
         "type": "object"
       },
       "type": "array"

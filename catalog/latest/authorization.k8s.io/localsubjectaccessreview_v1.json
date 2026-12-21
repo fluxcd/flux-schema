@@ -214,6 +214,25 @@
     "spec": {
       "additionalProperties": false,
       "properties": {
+        "authorizationOptions": {
+          "additionalProperties": false,
+          "properties": {
+            "handledDecisionTypes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "x-kubernetes-list-type": "set"
+            }
+          },
+          "required": [
+            "handledDecisionTypes"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "extra": {
           "additionalProperties": {
             "items": {
@@ -423,7 +442,244 @@
       "additionalProperties": false,
       "properties": {
         "allowed": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "conditionalDecision": {
+          "additionalProperties": false,
+          "properties": {
+            "allow": {
+              "additionalProperties": false,
+              "properties": {
+                "evaluationError": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "conditionsMap": {
+              "additionalProperties": false,
+              "properties": {
+                "allowConditions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "condition": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-kubernetes-list-map-keys": [
+                    "id"
+                  ],
+                  "x-kubernetes-list-type": "map"
+                },
+                "denyConditions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "condition": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-kubernetes-list-map-keys": [
+                    "id"
+                  ],
+                  "x-kubernetes-list-type": "map"
+                },
+                "noOpinionConditions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "condition": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object"
+                  },
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "x-kubernetes-list-map-keys": [
+                    "id"
+                  ],
+                  "x-kubernetes-list-type": "map"
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "deny": {
+              "additionalProperties": false,
+              "properties": {
+                "evaluationError": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "noOpinion": {
+              "additionalProperties": false,
+              "properties": {
+                "evaluationError": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string"
+            },
+            "union": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "authorizerName": {
+                    "type": "string"
+                  },
+                  "decision": {
+                    "type": "object",
+                    "x-kubernetes-preserve-unknown-fields": true
+                  }
+                },
+                "required": [
+                  "authorizerName",
+                  "decision"
+                ],
+                "type": "object"
+              },
+              "type": [
+                "array",
+                "null"
+              ],
+              "x-kubernetes-list-map-keys": [
+                "authorizerName"
+              ],
+              "x-kubernetes-list-type": "map"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
         },
         "denied": {
           "type": [
@@ -444,9 +700,6 @@
           ]
         }
       },
-      "required": [
-        "allowed"
-      ],
       "type": [
         "object",
         "null"

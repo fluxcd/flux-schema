@@ -215,12 +215,12 @@
       "additionalProperties": false,
       "properties": {
         "namespace": {
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string"
         }
       },
+      "required": [
+        "namespace"
+      ],
       "type": "object"
     },
     "status": {
@@ -233,7 +233,10 @@
           ]
         },
         "incomplete": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "nonResourceRules": {
           "items": {
@@ -253,16 +256,19 @@
                 "items": {
                   "type": "string"
                 },
-                "type": "array",
+                "type": [
+                  "array",
+                  "null"
+                ],
                 "x-kubernetes-list-type": "atomic"
               }
             },
-            "required": [
-              "verbs"
-            ],
             "type": "object"
           },
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "x-kubernetes-list-type": "atomic"
         },
         "resourceRules": {
@@ -303,24 +309,22 @@
                 "items": {
                   "type": "string"
                 },
-                "type": "array",
+                "type": [
+                  "array",
+                  "null"
+                ],
                 "x-kubernetes-list-type": "atomic"
               }
             },
-            "required": [
-              "verbs"
-            ],
             "type": "object"
           },
-          "type": "array",
+          "type": [
+            "array",
+            "null"
+          ],
           "x-kubernetes-list-type": "atomic"
         }
       },
-      "required": [
-        "resourceRules",
-        "nonResourceRules",
-        "incomplete"
-      ],
       "type": [
         "object",
         "null"

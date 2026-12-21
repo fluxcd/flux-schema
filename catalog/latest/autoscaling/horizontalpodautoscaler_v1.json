@@ -274,11 +274,17 @@
         },
         "currentReplicas": {
           "format": "int32",
-          "type": "integer"
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "desiredReplicas": {
           "format": "int32",
-          "type": "integer"
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "lastScaleTime": {
           "format": "date-time",
@@ -295,10 +301,6 @@
           ]
         }
       },
-      "required": [
-        "currentReplicas",
-        "desiredReplicas"
-      ],
       "type": [
         "object",
         "null"

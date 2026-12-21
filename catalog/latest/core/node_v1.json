@@ -765,6 +765,12 @@
               "features": {
                 "additionalProperties": false,
                 "properties": {
+                  "cgroupNamespaces": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "recursiveReadOnlyMounts": {
                     "type": [
                       "boolean",

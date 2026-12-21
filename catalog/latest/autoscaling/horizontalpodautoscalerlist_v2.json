@@ -888,16 +888,18 @@
                       ]
                     },
                     "status": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "type": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
-                  "required": [
-                    "type",
-                    "status"
-                  ],
                   "type": "object"
                 },
                 "type": [
@@ -917,7 +919,10 @@
                       "additionalProperties": false,
                       "properties": {
                         "container": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         },
                         "current": {
                           "additionalProperties": false,
@@ -942,17 +947,18 @@
                               ]
                             }
                           },
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "name": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "name",
-                        "current",
-                        "container"
-                      ],
                       "type": [
                         "object",
                         "null"
@@ -984,7 +990,10 @@
                               ]
                             }
                           },
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "metric": {
                           "additionalProperties": false,
@@ -1048,13 +1057,12 @@
                           "required": [
                             "name"
                           ],
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "metric",
-                        "current"
-                      ],
                       "type": [
                         "object",
                         "null"
@@ -1086,7 +1094,10 @@
                               ]
                             }
                           },
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "describedObject": {
                           "additionalProperties": false,
@@ -1108,7 +1119,10 @@
                             "kind",
                             "name"
                           ],
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "metric": {
                           "additionalProperties": false,
@@ -1172,14 +1186,12 @@
                           "required": [
                             "name"
                           ],
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "metric",
-                        "current",
-                        "describedObject"
-                      ],
                       "type": [
                         "object",
                         "null"
@@ -1211,7 +1223,10 @@
                               ]
                             }
                           },
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "metric": {
                           "additionalProperties": false,
@@ -1275,13 +1290,12 @@
                           "required": [
                             "name"
                           ],
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "metric",
-                        "current"
-                      ],
                       "type": [
                         "object",
                         "null"
@@ -1313,28 +1327,30 @@
                               ]
                             }
                           },
-                          "type": "object"
+                          "type": [
+                            "object",
+                            "null"
+                          ]
                         },
                         "name": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "name",
-                        "current"
-                      ],
                       "type": [
                         "object",
                         "null"
                       ]
                     },
                     "type": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     }
                   },
-                  "required": [
-                    "type"
-                  ],
                   "type": "object"
                 },
                 "type": [
@@ -1352,7 +1368,10 @@
               },
               "desiredReplicas": {
                 "format": "int32",
-                "type": "integer"
+                "type": [
+                  "integer",
+                  "null"
+                ]
               },
               "lastScaleTime": {
                 "format": "date-time",
@@ -1369,9 +1388,6 @@
                 ]
               }
             },
-            "required": [
-              "desiredReplicas"
-            ],
             "type": [
               "object",
               "null"

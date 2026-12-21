@@ -445,12 +445,27 @@
                               "additionalProperties": false,
                               "properties": {
                                 "value": {
-                                  "type": "string"
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "valueFrom": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "capacityName": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "capacityName"
+                                  ],
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ]
                                 }
                               },
-                              "required": [
-                                "value"
-                              ],
                               "type": "object"
                             },
                             "type": "object"
@@ -816,6 +831,58 @@
                       "additionalProperties": {
                         "additionalProperties": false,
                         "properties": {
+                          "consumptionPolicy": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "default": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "validRange": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "max": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "min": {
+                                    "type": "string"
+                                  },
+                                  "step": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "min"
+                                ],
+                                "type": [
+                                  "object",
+                                  "null"
+                                ]
+                              },
+                              "validValues": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ],
+                                "x-kubernetes-list-type": "atomic"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
                           "value": {
                             "type": "string"
                           }

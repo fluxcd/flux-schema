@@ -737,6 +737,35 @@
                                 "null"
                               ]
                             },
+                            "consumedCounters": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "counterSet": {
+                                    "type": "string"
+                                  },
+                                  "counters": {
+                                    "additionalProperties": {
+                                      "type": "string"
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "required": [
+                                  "counterSet",
+                                  "counters"
+                                ],
+                                "type": "object"
+                              },
+                              "type": [
+                                "array",
+                                "null"
+                              ],
+                              "x-kubernetes-list-map-keys": [
+                                "counterSet"
+                              ],
+                              "x-kubernetes-list-type": "map"
+                            },
                             "device": {
                               "type": "string"
                             },
@@ -939,7 +968,10 @@
                             "type": "string"
                           },
                           "message": {
-                            "type": "string"
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "observedGeneration": {
                             "format": "int64",
@@ -962,8 +994,7 @@
                           "type",
                           "status",
                           "lastTransitionTime",
-                          "reason",
-                          "message"
+                          "reason"
                         ],
                         "type": "object"
                       },

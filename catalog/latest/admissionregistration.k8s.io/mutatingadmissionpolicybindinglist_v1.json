@@ -503,10 +503,7 @@
                     ]
                   },
                   "parameterNotFoundAction": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": "string"
                   },
                   "selector": {
                     "additionalProperties": false,
@@ -561,6 +558,9 @@
                     "x-kubernetes-map-type": "atomic"
                   }
                 },
+                "required": [
+                  "parameterNotFoundAction"
+                ],
                 "type": [
                   "object",
                   "null"

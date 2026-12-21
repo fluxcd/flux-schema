@@ -274,7 +274,10 @@
             "additionalProperties": false,
             "properties": {
               "audience": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "expirationSeconds": {
                 "format": "int64",
@@ -284,9 +287,6 @@
                 ]
               }
             },
-            "required": [
-              "audience"
-            ],
             "type": "object"
           },
           "type": [
@@ -306,11 +306,13 @@
           "x-kubernetes-list-type": "set"
         }
       },
-      "type": "object"
+      "type": [
+        "object",
+        "null"
+      ]
     }
   },
   "required": [
-    "spec",
     "apiVersion",
     "kind"
   ],

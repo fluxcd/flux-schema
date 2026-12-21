@@ -1345,6 +1345,12 @@
                 ],
                 "x-kubernetes-list-type": "atomic"
               },
+              "hostCgroupNamespace": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "image": {
                 "type": [
                   "string",
@@ -2284,6 +2290,21 @@
                       "null"
                     ]
                   },
+                  "cgroupOptions": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "mountMode": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
                   "privileged": {
                     "type": [
                       "boolean",
@@ -2361,6 +2382,42 @@
                       "localhostProfile": {
                         "type": [
                           "string",
+                          "null"
+                        ]
+                      },
+                      "oci": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "baseProfile": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "localhostProfile": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "ref": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ref"
+                        ],
+                        "type": [
+                          "object",
                           "null"
                         ]
                       },
@@ -3074,6 +3131,12 @@
                 ],
                 "x-kubernetes-list-type": "atomic"
               },
+              "hostCgroupNamespace": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "image": {
                 "type": [
                   "string",
@@ -4013,6 +4076,21 @@
                       "null"
                     ]
                   },
+                  "cgroupOptions": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "mountMode": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
                   "privileged": {
                     "type": [
                       "boolean",
@@ -4090,6 +4168,42 @@
                       "localhostProfile": {
                         "type": [
                           "string",
+                          "null"
+                        ]
+                      },
+                      "oci": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "baseProfile": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "localhostProfile": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "ref": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ref"
+                        ],
+                        "type": [
+                          "object",
                           "null"
                         ]
                       },
@@ -4865,6 +4979,12 @@
                 ],
                 "x-kubernetes-list-type": "atomic"
               },
+              "hostCgroupNamespace": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
               "image": {
                 "type": [
                   "string",
@@ -5804,6 +5924,21 @@
                       "null"
                     ]
                   },
+                  "cgroupOptions": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "mountMode": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
                   "privileged": {
                     "type": [
                       "boolean",
@@ -5881,6 +6016,42 @@
                       "localhostProfile": {
                         "type": [
                           "string",
+                          "null"
+                        ]
+                      },
+                      "oci": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "baseProfile": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "localhostProfile": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "ref": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ref"
+                        ],
+                        "type": [
+                          "object",
                           "null"
                         ]
                       },
@@ -6313,6 +6484,12 @@
             "null"
           ]
         },
+        "podNetwork": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "preemptionPolicy": {
           "type": [
             "string",
@@ -6597,6 +6774,42 @@
                 "localhostProfile": {
                   "type": [
                     "string",
+                    "null"
+                  ]
+                },
+                "oci": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "baseProfile": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "localhostProfile": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "ref": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ref"
+                  ],
+                  "type": [
+                    "object",
                     "null"
                   ]
                 },
@@ -7741,12 +7954,12 @@
                     "required": [
                       "spec"
                     ],
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": "object"
                   }
                 },
+                "required": [
+                  "volumeClaimTemplate"
+                ],
                 "type": [
                   "object",
                   "null"
@@ -8039,7 +8252,10 @@
                   },
                   "lun": {
                     "format": "int32",
-                    "type": "integer"
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
                   },
                   "portals": {
                     "items": {
@@ -8079,8 +8295,7 @@
                 },
                 "required": [
                   "targetPortal",
-                  "iqn",
-                  "lun"
+                  "iqn"
                 ],
                 "type": [
                   "object",
@@ -8761,7 +8976,10 @@
                         ]
                       }
                     },
-                    "type": "object",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
                     "x-kubernetes-map-type": "atomic"
                   },
                   "sslEnabled": {
@@ -8786,16 +9004,13 @@
                     "type": "string"
                   },
                   "volumeName": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": "string"
                   }
                 },
                 "required": [
                   "gateway",
                   "system",
-                  "secretRef"
+                  "volumeName"
                 ],
                 "type": [
                   "object",
@@ -8906,10 +9121,7 @@
                     "x-kubernetes-map-type": "atomic"
                   },
                   "volumeName": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": "string"
                   },
                   "volumeNamespace": {
                     "type": [
@@ -8918,6 +9130,9 @@
                     ]
                   }
                 },
+                "required": [
+                  "volumeName"
+                ],
                 "type": [
                   "object",
                   "null"
@@ -10049,6 +10264,44 @@
             "null"
           ]
         },
+        "extraNodeAllocatableResources": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "containerName": {
+                "type": "string"
+              },
+              "limits": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "requests": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "containerName",
+              "limits"
+            ],
+            "type": "object"
+          },
+          "type": [
+            "array",
+            "null"
+          ],
+          "x-kubernetes-list-map-keys": [
+            "containerName"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
         "hostIP": {
           "type": [
             "string",
@@ -10559,98 +10812,6 @@
             "null"
           ]
         },
-        "nodeAllocatableResourceClaimStatuses": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "containers": {
-                "items": {
-                  "type": "string"
-                },
-                "type": [
-                  "array",
-                  "null"
-                ],
-                "x-kubernetes-list-type": "set"
-              },
-              "mapping": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "name": {
-                      "type": "string"
-                    },
-                    "quantity": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "name",
-                    "quantity"
-                  ],
-                  "type": "object"
-                },
-                "type": [
-                  "array",
-                  "null"
-                ],
-                "x-kubernetes-list-map-keys": [
-                  "name"
-                ],
-                "x-kubernetes-list-type": "map"
-              },
-              "overhead": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "name": {
-                      "type": "string"
-                    },
-                    "perContainer": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    },
-                    "perPod": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "name"
-                  ],
-                  "type": "object"
-                },
-                "type": [
-                  "array",
-                  "null"
-                ],
-                "x-kubernetes-list-map-keys": [
-                  "name"
-                ],
-                "x-kubernetes-list-type": "map"
-              },
-              "resourceClaimName": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "resourceClaimName"
-            ],
-            "type": "object"
-          },
-          "type": [
-            "array",
-            "null"
-          ],
-          "x-kubernetes-list-map-keys": [
-            "resourceClaimName"
-          ],
-          "x-kubernetes-list-type": "map"
-        },
         "nominatedNodeName": {
           "type": [
             "string",
@@ -10806,45 +10967,60 @@
             "null"
           ]
         },
-        "volumeHealth": {
+        "volumeStatuses": {
           "items": {
             "additionalProperties": false,
             "properties": {
-              "healthConditions": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "message": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+              "healthStatus": {
+                "additionalProperties": false,
+                "properties": {
+                  "healthConditions": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "message": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "reason"
+                      ],
+                      "type": "object"
                     },
-                    "reason": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "x-kubernetes-list-map-keys": [
+                      "status",
+                      "reason"
+                    ],
+                    "x-kubernetes-list-type": "map"
                   },
-                  "required": [
-                    "status",
-                    "reason"
-                  ],
-                  "type": "object"
+                  "lastTransitionTime": {
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
                 },
                 "type": [
-                  "array",
+                  "object",
                   "null"
-                ],
-                "x-kubernetes-list-map-keys": [
-                  "status",
-                  "reason"
-                ],
-                "x-kubernetes-list-type": "map"
+                ]
               },
-              "lastTransitionTime": {
-                "format": "date-time",
+              "hostPhase": {
                 "type": [
                   "string",
                   "null"
