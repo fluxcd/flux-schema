@@ -646,7 +646,10 @@
                       "type": "string"
                     },
                     "message": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "observedGeneration": {
                       "format": "int64",
@@ -669,8 +672,7 @@
                     "type",
                     "status",
                     "lastTransitionTime",
-                    "reason",
-                    "message"
+                    "reason"
                   ],
                   "type": "object"
                 },

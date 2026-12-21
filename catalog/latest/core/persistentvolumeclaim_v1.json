@@ -542,7 +542,10 @@
           "additionalProperties": false,
           "properties": {
             "status": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "targetVolumeAttributesClassName": {
               "type": [
@@ -551,9 +554,6 @@
               ]
             }
           },
-          "required": [
-            "status"
-          ],
           "type": [
             "object",
             "null"

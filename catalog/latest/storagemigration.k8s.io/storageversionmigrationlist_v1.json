@@ -247,10 +247,7 @@
             "required": [
               "resource"
             ],
-            "type": [
-              "object",
-              "null"
-            ]
+            "type": "object"
           },
           "status": {
             "additionalProperties": false,
@@ -264,7 +261,10 @@
                       "type": "string"
                     },
                     "message": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "observedGeneration": {
                       "format": "int64",
@@ -287,8 +287,7 @@
                     "type",
                     "status",
                     "lastTransitionTime",
-                    "reason",
-                    "message"
+                    "reason"
                   ],
                   "type": "object"
                 },
@@ -314,6 +313,9 @@
             ]
           }
         },
+        "required": [
+          "spec"
+        ],
         "type": "object"
       },
       "type": "array"

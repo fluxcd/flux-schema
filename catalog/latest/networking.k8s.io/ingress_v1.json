@@ -486,16 +486,18 @@
                         },
                         "port": {
                           "format": "int32",
-                          "type": "integer"
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
                         },
                         "protocol": {
-                          "type": "string"
+                          "type": [
+                            "string",
+                            "null"
+                          ]
                         }
                       },
-                      "required": [
-                        "port",
-                        "protocol"
-                      ],
                       "type": "object"
                     },
                     "type": [

@@ -252,6 +252,33 @@
             "null"
           ]
         },
+        "extendedResourceRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "capacity": {
+              "additionalProperties": false,
+              "properties": {
+                "requests": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "selectors": {
           "items": {
             "additionalProperties": false,

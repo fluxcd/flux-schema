@@ -271,7 +271,10 @@
               },
               "stubPKCS10Request": {
                 "format": "byte",
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "unverifiedUserAnnotations": {
                 "additionalProperties": {
@@ -290,8 +293,7 @@
               "serviceAccountName",
               "serviceAccountUID",
               "nodeName",
-              "nodeUID",
-              "stubPKCS10Request"
+              "nodeUID"
             ],
             "type": "object"
           },
@@ -320,7 +322,10 @@
                       "type": "string"
                     },
                     "message": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "observedGeneration": {
                       "format": "int64",
@@ -343,8 +348,7 @@
                     "type",
                     "status",
                     "lastTransitionTime",
-                    "reason",
-                    "message"
+                    "reason"
                   ],
                   "type": "object"
                 },

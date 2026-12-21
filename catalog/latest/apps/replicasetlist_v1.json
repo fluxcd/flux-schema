@@ -1631,6 +1631,12 @@
                               ],
                               "x-kubernetes-list-type": "atomic"
                             },
+                            "hostCgroupNamespace": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
                             "image": {
                               "type": [
                                 "string",
@@ -2570,6 +2576,21 @@
                                     "null"
                                   ]
                                 },
+                                "cgroupOptions": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "mountMode": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ]
+                                },
                                 "privileged": {
                                   "type": [
                                     "boolean",
@@ -2647,6 +2668,42 @@
                                     "localhostProfile": {
                                       "type": [
                                         "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "oci": {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "baseProfile": {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "localhostProfile": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "type": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "type": [
+                                            "object",
+                                            "null"
+                                          ]
+                                        },
+                                        "ref": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "ref"
+                                      ],
+                                      "type": [
+                                        "object",
                                         "null"
                                       ]
                                     },
@@ -3360,6 +3417,12 @@
                               ],
                               "x-kubernetes-list-type": "atomic"
                             },
+                            "hostCgroupNamespace": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
                             "image": {
                               "type": [
                                 "string",
@@ -4299,6 +4362,21 @@
                                     "null"
                                   ]
                                 },
+                                "cgroupOptions": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "mountMode": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ]
+                                },
                                 "privileged": {
                                   "type": [
                                     "boolean",
@@ -4376,6 +4454,42 @@
                                     "localhostProfile": {
                                       "type": [
                                         "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "oci": {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "baseProfile": {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "localhostProfile": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "type": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "type": [
+                                            "object",
+                                            "null"
+                                          ]
+                                        },
+                                        "ref": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "ref"
+                                      ],
+                                      "type": [
+                                        "object",
                                         "null"
                                       ]
                                     },
@@ -5151,6 +5265,12 @@
                               ],
                               "x-kubernetes-list-type": "atomic"
                             },
+                            "hostCgroupNamespace": {
+                              "type": [
+                                "boolean",
+                                "null"
+                              ]
+                            },
                             "image": {
                               "type": [
                                 "string",
@@ -6090,6 +6210,21 @@
                                     "null"
                                   ]
                                 },
+                                "cgroupOptions": {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "mountMode": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ]
+                                },
                                 "privileged": {
                                   "type": [
                                     "boolean",
@@ -6167,6 +6302,42 @@
                                     "localhostProfile": {
                                       "type": [
                                         "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "oci": {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "baseProfile": {
+                                          "additionalProperties": false,
+                                          "properties": {
+                                            "localhostProfile": {
+                                              "type": [
+                                                "string",
+                                                "null"
+                                              ]
+                                            },
+                                            "type": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "type"
+                                          ],
+                                          "type": [
+                                            "object",
+                                            "null"
+                                          ]
+                                        },
+                                        "ref": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "ref"
+                                      ],
+                                      "type": [
+                                        "object",
                                         "null"
                                       ]
                                     },
@@ -6599,6 +6770,12 @@
                           "null"
                         ]
                       },
+                      "podNetwork": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "preemptionPolicy": {
                         "type": [
                           "string",
@@ -6883,6 +7060,42 @@
                               "localhostProfile": {
                                 "type": [
                                   "string",
+                                  "null"
+                                ]
+                              },
+                              "oci": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "baseProfile": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "localhostProfile": {
+                                        "type": [
+                                          "string",
+                                          "null"
+                                        ]
+                                      },
+                                      "type": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "type": [
+                                      "object",
+                                      "null"
+                                    ]
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "ref"
+                                ],
+                                "type": [
+                                  "object",
                                   "null"
                                 ]
                               },
@@ -8027,12 +8240,12 @@
                                   "required": [
                                     "spec"
                                   ],
-                                  "type": [
-                                    "object",
-                                    "null"
-                                  ]
+                                  "type": "object"
                                 }
                               },
+                              "required": [
+                                "volumeClaimTemplate"
+                              ],
                               "type": [
                                 "object",
                                 "null"
@@ -8325,7 +8538,10 @@
                                 },
                                 "lun": {
                                   "format": "int32",
-                                  "type": "integer"
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
                                 },
                                 "portals": {
                                   "items": {
@@ -8365,8 +8581,7 @@
                               },
                               "required": [
                                 "targetPortal",
-                                "iqn",
-                                "lun"
+                                "iqn"
                               ],
                               "type": [
                                 "object",
@@ -9047,7 +9262,10 @@
                                       ]
                                     }
                                   },
-                                  "type": "object",
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ],
                                   "x-kubernetes-map-type": "atomic"
                                 },
                                 "sslEnabled": {
@@ -9072,16 +9290,13 @@
                                   "type": "string"
                                 },
                                 "volumeName": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
+                                  "type": "string"
                                 }
                               },
                               "required": [
                                 "gateway",
                                 "system",
-                                "secretRef"
+                                "volumeName"
                               ],
                               "type": [
                                 "object",
@@ -9192,10 +9407,7 @@
                                   "x-kubernetes-map-type": "atomic"
                                 },
                                 "volumeName": {
-                                  "type": [
-                                    "string",
-                                    "null"
-                                  ]
+                                  "type": "string"
                                 },
                                 "volumeNamespace": {
                                   "type": [
@@ -9204,6 +9416,9 @@
                                   ]
                                 }
                               },
+                              "required": [
+                                "volumeName"
+                              ],
                               "type": [
                                 "object",
                                 "null"

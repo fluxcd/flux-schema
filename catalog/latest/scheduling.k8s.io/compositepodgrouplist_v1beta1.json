@@ -227,71 +227,181 @@
           "spec": {
             "additionalProperties": false,
             "properties": {
-              "config": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "opaque": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "driver": {
-                          "type": "string"
-                        },
-                        "parameters": {
-                          "type": "object"
-                        }
-                      },
-                      "required": [
-                        "driver",
-                        "parameters"
-                      ],
-                      "type": [
-                        "object",
-                        "null"
-                      ]
-                    }
+              "disruptionMode": {
+                "additionalProperties": false,
+                "properties": {
+                  "all": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
                   },
-                  "type": "object"
+                  "single": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
                 },
                 "type": [
-                  "array",
+                  "object",
                   "null"
-                ],
-                "x-kubernetes-list-type": "atomic"
+                ]
               },
-              "extendedResourceName": {
+              "parentCompositePodGroupName": {
                 "type": [
                   "string",
                   "null"
                 ]
               },
-              "selectors": {
-                "items": {
-                  "additionalProperties": false,
-                  "properties": {
-                    "cel": {
+              "preemptionPolicy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "priority": {
+                "format": "int32",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "priorityClassName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "schedulingConstraints": {
+                "additionalProperties": false,
+                "properties": {
+                  "topology": {
+                    "items": {
                       "additionalProperties": false,
                       "properties": {
-                        "expression": {
+                        "key": {
                           "type": "string"
                         }
                       },
                       "required": [
-                        "expression"
+                        "key"
                       ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "x-kubernetes-list-type": "atomic"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "schedulingPolicy": {
+                "additionalProperties": false,
+                "properties": {
+                  "basic": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "gang": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "minGroupCount": {
+                        "format": "int32",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "minGroupCount"
+                    ],
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object"
+              },
+              "workloadRef": {
+                "additionalProperties": false,
+                "properties": {
+                  "templateName": {
+                    "type": "string"
+                  },
+                  "workloadName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "workloadName",
+                  "templateName"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "workloadRef",
+              "schedulingPolicy"
+            ],
+            "type": "object"
+          },
+          "status": {
+            "additionalProperties": false,
+            "properties": {
+              "conditions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "lastTransitionTime": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "message": {
                       "type": [
-                        "object",
+                        "string",
                         "null"
                       ]
+                    },
+                    "observedGeneration": {
+                      "format": "int64",
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
                     }
                   },
+                  "required": [
+                    "type",
+                    "status",
+                    "lastTransitionTime",
+                    "reason"
+                  ],
                   "type": "object"
                 },
                 "type": [
                   "array",
                   "null"
                 ],
-                "x-kubernetes-list-type": "atomic"
+                "x-kubernetes-list-map-keys": [
+                  "type"
+                ],
+                "x-kubernetes-list-type": "map"
               }
             },
             "type": [
@@ -300,6 +410,9 @@
             ]
           }
         },
+        "required": [
+          "spec"
+        ],
         "type": "object"
       },
       "type": "array"

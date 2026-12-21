@@ -920,7 +920,10 @@
                     },
                     "lun": {
                       "format": "int32",
-                      "type": "integer"
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
                     },
                     "portals": {
                       "items": {
@@ -966,8 +969,7 @@
                   },
                   "required": [
                     "targetPortal",
-                    "iqn",
-                    "lun"
+                    "iqn"
                   ],
                   "type": [
                     "object",
@@ -1117,13 +1119,13 @@
                       "required": [
                         "nodeSelectorTerms"
                       ],
-                      "type": [
-                        "object",
-                        "null"
-                      ],
+                      "type": "object",
                       "x-kubernetes-map-type": "atomic"
                     }
                   },
+                  "required": [
+                    "required"
+                  ],
                   "type": [
                     "object",
                     "null"
@@ -1341,7 +1343,10 @@
                           ]
                         }
                       },
-                      "type": "object",
+                      "type": [
+                        "object",
+                        "null"
+                      ],
                       "x-kubernetes-map-type": "atomic"
                     },
                     "sslEnabled": {
@@ -1366,16 +1371,13 @@
                       "type": "string"
                     },
                     "volumeName": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     }
                   },
                   "required": [
                     "gateway",
                     "system",
-                    "secretRef"
+                    "volumeName"
                   ],
                   "type": [
                     "object",
@@ -1456,10 +1458,7 @@
                       "x-kubernetes-map-type": "atomic"
                     },
                     "volumeName": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": "string"
                     },
                     "volumeNamespace": {
                       "type": [
@@ -1468,6 +1467,9 @@
                       ]
                     }
                   },
+                  "required": [
+                    "volumeName"
+                  ],
                   "type": [
                     "object",
                     "null"
@@ -1574,7 +1576,10 @@
           ]
         },
         "attached": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "attachmentMetadata": {
           "additionalProperties": {
@@ -1615,9 +1620,6 @@
           ]
         }
       },
-      "required": [
-        "attached"
-      ],
       "type": [
         "object",
         "null"

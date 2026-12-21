@@ -215,10 +215,7 @@
       "additionalProperties": false,
       "properties": {
         "controller": {
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string"
         },
         "parameters": {
           "additionalProperties": false,
@@ -258,13 +255,14 @@
           ]
         }
       },
-      "type": [
-        "object",
-        "null"
-      ]
+      "required": [
+        "controller"
+      ],
+      "type": "object"
     }
   },
   "required": [
+    "spec",
     "apiVersion",
     "kind"
   ],
